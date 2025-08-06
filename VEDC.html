@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Site officiel de la Vraie Église de Dieu du Cameroun, dirigée par le pasteur Landry Tchana">
+    <meta name="keywords" content="VEDC, Église, Cameroun, Landry Tchana, Culte, Pentecôtiste">
+    <title>VEDC - Vraie Église de Dieu du Cameroun</title>
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" as="style">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" as="style">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✝</text></svg>">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- FullCalendar -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
+
+    <style>
+         :root {
+            --primary: #2E7D32;
+            --primary-light: #4CAF50;
+            --primary-dark: #1B5E20;
+            --secondary: #FFFFFF;
+            --accent: #FFC107;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --text-dark: #2d3748;
+            --text-light: #f7fafc;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --radius: 12px;
+        }
+        /* Dark Mode Variables */
+        
+        [data-theme="dark"] {
+            --primary: #388E3C;
+            --primary-light: #4CAF50;
+            --primary-dark: #1B5E20;
+            --secondary: #121212;
+            --light: #1e1e1e;
+            --dark: #e0e0e0;
+            --text-dark: #e0e0e0;
+            --text-light: #121212;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+            line-height: 1.3;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        /* Header */
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--secondary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--accent);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+        
+        .logo img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 0.2rem;
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+        /* Navigation */
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: var(--secondary);
+            font-weight: 500;
+            padding: 0.5rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        /* Main Content */
+        
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+        
+        section {
+            display: none;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+        
+        section.active {
+            display: block;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Hero Section */
+        
+        .hero {
+            background: linear-gradient(rgba(46, 125, 50, 0.9), rgba(46, 125, 50, 0.9)), url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat fixed;
+            color: var(--secondary);
+            text-align: center;
+            padding: 5rem 1rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin: 0 auto 1.5rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        #verset-du-jour {
+            font-style: italic;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: var(--radius);
+            display: inline-block;
+            margin-top: 1rem;
+            backdrop-filter: blur(5px);
+        }
+        /* Cards */
+        
+        .card {
+            background-color: var(--secondary);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+        /* Forms */
+        
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        input,
+        textarea,
+        select {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            transition: var(--transition);
+            background-color: var(--secondary);
+            color: var(--text-dark);
+        }
+        
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+        }
+        
+        button,
+        .btn {
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        button:hover,
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--accent);
+            color: var(--text-dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e0a800;
+            color: var(--text-dark);
+        }
+        
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+        /* Footer */
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--secondary);
+            padding: 2rem 1rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+        
+        .footer-col h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-col ul li a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-start;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+            color: var(--secondary);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        /* Custom Elements */
+        
+        .event-day {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .map-container {
+            height: 300px;
+            width: 100%;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .password-container {
+            position: relative;
+        }
+        
+        .password-container i {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .pastor-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            margin-right: 1.5rem;
+        }
+        /* Gallery Styles */
+        
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            transition: var(--transition);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .admin-gallery-controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: none;
+        }
+        
+        .admin-gallery-controls button {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-left: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .gallery-item:hover .admin-gallery-controls {
+            display: flex;
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--primary-light);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .upload-area:hover {
+            background-color: rgba(46, 125, 50, 0.05);
+        }
+        /* Calendar Styles */
+        
+        #calendar {
+            margin-top: 1.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .fc {
+            background-color: var(--secondary);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1rem;
+        }
+        
+        .fc-header-toolbar {
+            margin-bottom: 1rem !important;
+        }
+        
+        .fc-button {
+            background-color: var(--primary) !important;
+            border: none !important;
+            transition: var(--transition) !important;
+        }
+        
+        .fc-button:hover {
+            background-color: var(--primary-dark) !important;
+        }
+        
+        .fc-event {
+            background-color: var(--primary) !important;
+            border: none !important;
+            cursor: pointer;
+            transition: var(--transition) !important;
+        }
+        
+        .fc-event:hover {
+            background-color: var(--primary-dark) !important;
+        }
+        
+        .fc-daygrid-event-dot {
+            border-color: var(--secondary) !important;
+        }
+        /* Admin Tabs */
+        
+        .admin-tab {
+            padding: 0.5rem 1rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+        
+        .admin-tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .admin-tab-content {
+            display: none;
+        }
+        
+        .admin-tab-content.active {
+            display: block;
+        }
+        /* Theme Toggle */
+        
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: var(--secondary);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+        /* Loader */
+        
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--primary-light);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        /* Responsive Design */
+        
+        @media (max-width: 992px) {
+            nav ul {
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .logo-container {
+                width: 100%;
+                justify-content: center;
+            }
+            nav {
+                width: 100%;
+            }
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .hero {
+                padding: 3rem 1rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-col h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .social-links {
+                justify-content: center;
+            }
+            .pastor-image {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            nav {
+                display: none;
+                width: 100%;
+                padding: 1rem 0;
+            }
+            nav.active {
+                display: block;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .card {
+                padding: 1rem;
+            }
+            .pastor-image {
+                width: 80px;
+                height: 80px;
+            }
+        }
+        /* Print Styles */
+        
+        @media print {
+            header,
+            footer,
+            .theme-toggle {
+                display: none !important;
+            }
+            body {
+                background-color: white !important;
+                color: black !important;
+            }
+            .card {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <div class="logo">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="#1B5E20" />
+                        <circle cx="30" cy="40" r="10" fill="#4CAF50" />
+                        <circle cx="70" cy="40" r="8" fill="#4CAF50" />
+                        <path d="M30,70 Q50,85 70,70" stroke="#FFC107" stroke-width="3" fill="none" />
+                        <text x="50" y="55" font-family="Arial" font-size="30" text-anchor="middle" fill="#FFFFFF">VEDC</text>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>V.E.D.C</h1>
+                    <p>Cameroun - Yaoundé, Tsinga</p>
+                </div>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu mobile"><i class="fas fa-bars"></i></button>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#" data-section="accueil" class="active"><i class="fas fa-home"></i> Accueil</a></li>
+                    <li><a href="#" data-section="apropos"><i class="fas fa-info-circle"></i> À propos</a></li>
+                    <li><a href="#" data-section="programmes"><i class="fas fa-calendar-alt"></i> Programmes</a></li>
+                    <li><a href="#" data-section="galerie"><i class="fas fa-images"></i> Galerie</a></li>
+                    <li><a href="#" data-section="calendrier"><i class="fas fa-calendar-days"></i> Calendrier</a></li>
+                    <li><a href="#" data-section="medias"><i class="fas fa-photo-video"></i> Médias</a></li>
+                    <li><a href="#" data-section="contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <li><a href="#" data-section="admin"><i class="fas fa-lock"></i> Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="accueil" class="active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Bienvenue à la Vraie Église de Dieu du Cameroun</h1>
+                    <p>Sous la direction spirituelle du pasteur Landry Tchana, notre église vous accueille à Tsinga, Yaoundé pour vivre une expérience de foi authentique.</p>
+                    <div id="verset-du-jour" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-bullhorn"></i> Annonces Récentes</h2>
+                <div id="annonces-container"></div>
+                <p id="no-annonces" style="display: none;">Aucune annonce pour le moment. Revenez plus tard.</p>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-calendar-check"></i> Prochain Événement</h2>
+                <div id="next-event">
+                    <h3>Culte Du dimanche</h3>
+                    <p><strong><i class="far fa-clock"></i> Dimanche à 9h00</strong> - Siège de Tsinga, Yaoundé</p>
+                    <p><i class="fas fa-book-bible"></i> Thème: "La puissance de la foi dans les temps difficiles"</p>
+                    <button class="btn" id="eventReminder"><i class="fas fa-bell"></i> Me rappeler</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="apropos">
+            <div class="card">
+                <h2><i class="fas fa-church"></i> Notre Histoire</h2>
+                <p>Fondée en 1965 par l'apôtre Nestor Toukea, la Vraie Église de Dieu du Cameroun (VEDC) est une église pentecôtiste reconnue par décret présidentiel. Depuis 2020, elle est dirigée par le pasteur Landry Tchana, avec son siège à Tchinga, Yaoundé.</p>
+                <p>Notre église s'est développée à travers tout le Cameroun et le monde avec plus de 600 assembles actives, portant le message de l'Évangile avec fidélité et conviction.</p>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-cross"></i> Notre Mission</h2>
+                <ul style="list-style-position: inside; margin-left: 1rem;">
+                    <li>Proclamer l'Évangile de Jésus-Christ avec puissance et vérité</li>
+                    <li>Baptiser par immersion au nom du Père, du Fils et du Saint-Esprit</li>
+                    <li>Former des disciples engagés dans la foi chrétienne</li>
+                    <li>Servir notre communauté avec amour et compassion</li>
+                    <li>Maintenir une foi stricte et authentique selon les enseignements bibliques</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-user-tie"></i> Notre Leader</h2>
+                <div style="display: flex; align-items: center; margin-top: 1rem; flex-wrap: wrap;">
+                    <img src="" alt="Pasteur Landry Tchana" class="pastor-image" loading="lazy">
+                    <div>
+                        <h3>Pasteur Landry Tchana</h3>
+                        <p>Ingénieur formé en Allemagne, missionnaire dévoué et auteur de <em>Ma semaine avec la Bible ...etc</em>, le pasteur Landry Tchana dirige la VEDC avec une vision d'unité et de spiritualité profonde.</p>
+                        <p>Son leadership charismatique et son engagement pour l'évangélisation ont permis à l'église de connaître une croissance remarquable ces dernières années.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="programmes">
+            <div class="card">
+                <h2><i class="fas fa-calendar-alt"></i> Nos Programmes Réguliers</h2>
+
+                <div style="margin-top: 1.5rem;">
+                    <div style="display: flex; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <div style="flex: 1;">
+                            <h3><span class="event-day">Dimanche</span> Culte </h3>
+                            <p><strong>9h - 12h</strong> au siège de Tchinga et dans toutes nos paroisses</p>
+                            <p>Temps de louange, d'adoration et d'enseignement biblique pour toute la famille.</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <div style="flex: 1;">
+                            <h3><span class="event-day">Lundi/Vendredi</span> Nuit de Prière</h3>
+                            <p><strong>22h - 1h</strong> (une fois par mois)</p>
+                            <p>Moment puissant de communion avec Dieu à travers la prière intensive.</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <div style="flex: 1;">
+                            <h3><span class="event-day">Mardi/Jeudi</span> Réunion d'Édification</h3>
+                            <p><strong>18h - 19h</strong> au siège principal</p>
+                            <p>Études bibliques approfondies et partages fraternels.</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <div style="flex: 1;">
+                            <h3><span class="event-day">Samedi</span> Témoignages</h3>
+                            <p><strong>16h - 18h</strong> dans toutes les paroisses</p>
+                            <p>Partage des témoignages de la puissance de Dieu dans nos vies.</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: flex-start;">
+                        <div style="flex: 1;">
+                            <h3><span class="event-day">Baptêmes</span> Cérémonies Diverses </h3>
+                            <p>Selon le calendrier établi </p>
+                            <p>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-star"></i> Événements Spéciaux</h2>
+                <div id="evenements-container" style="margin-top: 1.5rem;">
+                    <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #eee;">
+                        <h3>Conférence Biblique Annuelle</h3>
+                        <p><strong><i class="far fa-calendar"></i> DATE </strong> - Thème: "..."</p>
+                        <p>Une semaine intensive de prières, enseignements et partages avec des orateurs invités.</p>
+                        <button class="btn-secondary"><i class="fas fa-info-circle"></i> Plus d'informations</button>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #eee;">
+                        <h3>Retraite Spirituelle</h3>
+                        <p><strong><i class="far fa-calendar"></i> DATE & LIEU</strong> - ...</p>
+                        <p>Un temps de ressourcement spirituel pour tous les membres.</p>
+                        <button class="btn-secondary"><i class="fas fa-info-circle"></i> Plus d'informations</button>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #eee;">
+                        <h3>Retraite des Jeunes</h3>
+                        <p><strong><i class="far fa-calendar"></i>DATE & LIEU </strong> - ...</p>
+                        <p>Un weekend d'édification pour la jeunesse </p>
+                        <button class="btn-secondary"><i class="fas fa-info-circle"></i> Plus d'informations</button>
+                    </div>
+
+                    <div>
+                        <h3>Convention Annuelle</h3>
+                        <p><strong><i class="far fa-calendar"></i> DATE & LIEU</strong> - ...</p>
+                        <p>Le grand rassemblement annuel de toutes les Assembles VEDC.</p>
+                        <button class="btn-secondary"><i class="fas fa-info-circle"></i> Plus d'informations</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="galerie">
+            <div class="card">
+                <h2><i class="fas fa-images"></i> Galerie Photo</h2>
+                <p>Découvrez les moments forts de notre communauté.</p>
+                <div class="gallery-container" id="gallery-container">
+                    <!-- Les photos seront chargées ici -->
+                </div>
+            </div>
+        </section>
+
+        <section id="calendrier">
+            <div class="card">
+                <h2><i class="fas fa-calendar-days"></i> Calendrier des Événements</h2>
+                <div id="calendar"></div>
+
+                <!-- Formulaire admin pour ajouter des événements -->
+                <div id="calendar-admin" style="display: none; margin-top: 2rem;">
+                    <h3><i class="fas fa-plus-circle"></i> Ajouter un Événement</h3>
+                    <form id="add-event-form">
+                        <div class="form-group">
+                            <label for="event-title">Titre</label>
+                            <input type="text" id="event-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-date">Date</label>
+                            <input type="date" id="event-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-description">Description</label>
+                            <textarea id="event-description" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Ajouter l'événement</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="medias">
+            <div class="card">
+                <h2><i class="fas fa-photo-video"></i> Nos Médias</h2>
+                <p>Accédez à nos ressources spirituelles pour votre édification personnelle.</p>
+
+                <div style="margin-top: 2rem;">
+                    <h3><i class="fas fa-radio"></i> Radio Jésus-Christ Roi des rois</h3>
+                    <p>Écoutez nos émissions quotidiennes de messages spirituels, louanges et enseignements.</p>
+                    <button class="btn" style="margin-top: 0.5rem;"><i class="fas fa-play"></i> Écouter en direct</button>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <h3><i class="fas fa-mobile-alt"></i> Applications Mobiles</h3>
+                    <p>Téléchargez nos applications pour rester connecté où que vous soyez:</p>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+                        <a href="https://play.google.com/store/apps/details?id=com.truechurchofgod.annuaire" class="btn" style="background-color: #34a853;">
+                            <i class="fab fa-google-play"></i> Annuaire VEDC
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.truechurchofgod.enseignements" class="btn" style="background-color: #4285f4;">
+                            <i class="fab fa-google-play"></i> Enseignements VEDC
+                        </a>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <h3><i class="fas fa-headphones"></i> Bible Audio</h3>
+                    <p>Écoutez la bible de façon audio pour vous edifier d'avantage :</p>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                        <div style="background-color: #f8f9fa; padding: 1rem; border-radius: 4px;">
+                            <h4 style="font-size: 1rem;">"ancien testament "</h4>
+                            <p style="font-size: 0.8rem; color: #666;">GEN-MAL</p>
+                            <button class="btn btn-small" style="margin-top: 0.5rem;"><i class="fas fa-play"></i> Écouter</button>
+                        </div>
+
+                        <div style="background-color: #f8f9fa; padding: 1rem; border-radius: 4px;">
+                            <h4 style="font-size: 1rem;">"nouveau testament"</h4>
+                            <p style="font-size: 0.8rem; color: #666;">MAT-APOC</p>
+                            <button class="btn btn-small" style="margin-top: 0.5rem;"><i class="fas fa-play"></i> Écouter</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="card">
+                <h2><i class="fas fa-envelope"></i> Contactez-nous</h2>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 1.5rem;">
+                    <div>
+                        <h3><i class="fas fa-map-marker-alt"></i> Coordonnées</h3>
+                        <p style="margin-top: 1rem;">
+                            <strong>Siège Social:</strong><br> Tsinga, Yaoundé<br> Cameroun
+                        </p>
+
+                        <p style="margin-top: 1rem;">
+                            <strong><i class="fas fa-phone"></i> Téléphone:</strong><br> +237 22 63 19 71<br> +237 77 32 52 81
+                        </p>
+
+                        <p style="margin-top: 1rem;">
+                            <strong><i class="fas fa-envelope"></i> Email:</strong><br> contact@vraieeglisededieu.org
+                        </p>
+
+                        <div style="margin-top: 1.5rem;">
+                            <h3><i class="far fa-clock"></i> Heures d'Ouverture</h3>
+                            <p style="margin-top: 0.5rem;">
+                                Lundi-Vendredi: 8h-18h<br> Samedi: 9h-18h<br> Dimanche: Culte à 9h
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3><i class="fas fa-paper-plane"></i> Envoyez-nous un message</h3>
+                        <form id="contact-form" style="margin-top: 1rem;">
+                            <div class="form-group">
+                                <label for="nom"><i class="fas fa-user"></i> Votre nom</label>
+                                <input type="text" id="nom" placeholder="Votre nom" required aria-label="Nom">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email"><i class="fas fa-at"></i> Votre email</label>
+                                <input type="email" id="email" placeholder="Votre email" required aria-label="Email">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sujet"><i class="fas fa-tag"></i> Sujet</label>
+                                <select id="sujet" required aria-label="Sujet">
+                                    <option value="">Sélectionnez un sujet</option>
+                                    <option value="information">Demande d'information</option>
+                                    <option value="priere">Demande de prière</option>
+                                    <option value="bapteme">Demande d'enseignement</option>
+                                    <option value="autre">Autre</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message"><i class="far fa-comment"></i> Votre message</label>
+                                <textarea id="message" placeholder="Votre message" required aria-label="Message" rows="5"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Envoyer le message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-map-marked-alt"></i> Plan d'Accès</h2>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3987.391347355348!2d11.51851031475789!3d3.868830997241437!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x108bc9a7d8e6f4e5%3A0x9e9e9e9e9e9e9e9e!2sF%C3%A9d%C3%A9ration%20Camerounaise%20de%20Football%20(FECAFOOT)!5e0!3m2!1sfr!2scm!4v1620000000000!5m2!1sfr!2scm"
+                        allowfullscreen="" loading="lazy" title="Localisation de l'église"></iframe>
+                </div>
+                <p style="margin-top: 1rem; text-align: center;">
+                    <strong>Adresse précise:</strong> Quartier Tsinga, près du Complexe FECAFOOT, Yaoundé
+                </p>
+            </div>
+        </section>
+
+        <section id="admin">
+            <div class="card">
+                <h2><i class="fas fa-lock"></i> Espace Administration</h2>
+                <p style="margin-bottom: 1.5rem;">Accès réservé aux administrateurs du site.</p>
+
+                <form id="admin-form">
+                    <div class="form-group password-container">
+                        <label for="admin-password"><i class="fas fa-key"></i> Mot de passe</label>
+                        <input type="password" id="admin-password" placeholder="Entrez le mot de passe" required aria-label="Mot de passe">
+                        <i class="fas fa-eye" id="togglePassword"></i>
+                    </div>
+
+                    <button type="submit" class="btn" id="admin-login-btn"><i class="fas fa-sign-in-alt"></i> Se connecter</button>
+
+                    <div id="admin-content" style="display: none; margin-top: 2rem;">
+                        <div style="display: flex; border-bottom: 1px solid #eee; margin-bottom: 1rem;">
+                            <button class="admin-tab active" data-tab="annonces">Annonces</button>
+                            <button class="admin-tab" data-tab="galerie">Galerie</button>
+                            <button class="admin-tab" data-tab="calendrier">Calendrier</button>
+                            <button class="admin-tab" data-tab="parametres">Paramètres</button>
+                        </div>
+
+                        <div id="admin-annonces-tab" class="admin-tab-content active">
+                            <h3><i class="fas fa-bullhorn"></i> Gestion des Annonces</h3>
+
+                            <form id="add-annonce-form" style="margin-top: 1rem;">
+                                <div class="form-group">
+                                    <label for="annonce-titre">Titre de l'annonce</label>
+                                    <input type="text" id="annonce-titre" placeholder="Titre de l'annonce" required aria-label="Titre de l'annonce">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="annonce-contenu">Contenu de l'annonce</label>
+                                    <textarea id="annonce-contenu" placeholder="Contenu de l'annonce" required aria-label="Contenu de l'annonce" rows="5"></textarea>
+                                </div>
+
+                                <div class="admin-actions">
+                                    <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Publier l'annonce</button>
+                                    <button type="button" class="btn-secondary" id="clear-form"><i class="fas fa-trash-alt"></i> Effacer</button>
+                                </div>
+                            </form>
+
+                            <div style="margin-top: 2rem;">
+                                <h4>Annonces Publiées</h4>
+                                <div id="admin-annonces" style="margin-top: 1rem;"></div>
+                            </div>
+                        </div>
+
+                        <div id="admin-galerie-tab" class="admin-tab-content">
+                            <h3><i class="fas fa-images"></i> Gestion de la Galerie</h3>
+                            <div class="upload-area" id="uploadArea">
+                                <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--primary);"></i>
+                                <p>Glissez-déposez des images ici ou cliquez pour sélectionner</p>
+                                <input type="file" id="galleryUpload" accept="image/*" multiple style="display: none;">
+                            </div>
+                            <div id="admin-gallery-preview" style="margin-top: 1.5rem;"></div>
+                        </div>
+
+                        <div id="admin-calendrier-tab" class="admin-tab-content">
+                            <h3><i class="fas fa-calendar-plus"></i> Ajouter un Événement</h3>
+                            <form id="add-event-form" style="margin-top: 1rem;">
+                                <div class="form-group">
+                                    <label for="admin-event-title">Titre</label>
+                                    <input type="text" id="admin-event-title" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="admin-event-date">Date</label>
+                                    <input type="date" id="admin-event-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="admin-event-description">Description</label>
+                                    <textarea id="admin-event-description" rows="3"></textarea>
+                                </div>
+                                <button type="submit" class="btn">Ajouter l'événement</button>
+                            </form>
+                            <div style="margin-top: 2rem;">
+                                <h4>Événements à venir</h4>
+                                <div id="admin-events-list" style="margin-top: 1rem;"></div>
+                            </div>
+                        </div>
+
+                        <div id="admin-parametres-tab" class="admin-tab-content">
+                            <div class="card" style="background-color: #f8f9fa;">
+                                <h3><i class="fas fa-cog"></i> Paramètres Administrateur</h3>
+
+                                <div style="margin-top: 1rem;">
+                                    <h4>Changer le mot de passe</h4>
+                                    <form id="change-password-form" style="margin-top: 0.5rem;">
+                                        <div class="form-group password-container">
+                                            <label for="current-password">Mot de passe actuel</label>
+                                            <input type="password" id="current-password" required>
+                                            <i class="fas fa-eye" id="toggleCurrentPassword"></i>
+                                        </div>
+
+                                        <div class="form-group password-container">
+                                            <label for="new-password">Nouveau mot de passe</label>
+                                            <input type="password" id="new-password" required>
+                                            <i class="fas fa-eye" id="toggleNewPassword"></i>
+                                        </div>
+
+                                        <div class="form-group password-container">
+                                            <label for="confirm-password">Confirmer le nouveau mot de passe</label>
+                                            <input type="password" id="confirm-password" required>
+                                            <i class="fas fa-eye" id="toggleConfirmPassword"></i>
+                                        </div>
+
+                                        <button type="submit" class="btn"><i class="fas fa-save"></i> Enregistrer</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Vraie Église de Dieu</h3>
+                <p>Proclamant l'Évangile de Jésus-Christ depuis 1961 au Cameroun et dans le monde.</p>
+
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Liens Rapides</h3>
+                <ul>
+                    <li><a href="#" data-section="accueil"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                    <li><a href="#" data-section="apropos"><i class="fas fa-chevron-right"></i> À propos</a></li>
+                    <li><a href="#" data-section="programmes"><i class="fas fa-chevron-right"></i> Programmes</a></li>
+                    <li><a href="#" data-section="galerie"><i class="fas fa-chevron-right"></i> Galerie</a></li>
+                    <li><a href="#" data-section="contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Ressources</h3>
+                <ul>
+                    <li><a href="#" data-section="medias"><i class="fas fa-chevron-right"></i> Radio en ligne</a></li>
+                    <li><a href="#" data-section="medias"><i class="fas fa-chevron-right"></i> Sermons audio</a></li>
+                    <li><a href="#" data-section="programmes"><i class="fas fa-chevron-right"></i> Études bibliques</a></li>
+                    <li><a href="#" data-section="calendrier"><i class="fas fa-chevron-right"></i> Calendrier</a></li>
+                    <li><a href="#" data-section="contact"><i class="fas fa-chevron-right"></i> Demandes de prière</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Tsinga, Yaoundé<br> Cameroun
+                </p>
+                <p><i class="fas fa-phone"></i> +237 22 63 19 71<br> +237 77 32 52 81</p>
+                <p><i class="fas fa-envelope"></i> contact@vraieeglisededieu.org</p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>© 2025 Vraie Église de Dieu du Cameroun. Tous droits réservés.</p>
+            <p style="margin-top: 0.5rem;">Conçu avec <i class="fas fa-heart" style="color: #ff6b6b;"></i> pour la gloire de Dieu</p>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- FullCalendar JS -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales/fr.min.js"></script>
+
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide loader
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                if (loader) {
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.style.display = 'none', 500);
+                }
+            }, 500);
+
+            // Initialize all functionality
+            initMobileMenu();
+            initNavigation();
+            initDailyVerse();
+            initPasswordToggles();
+            initAnnouncementsSystem();
+            initAdminSystem();
+            initContactForm();
+            initEventReminder();
+            initGallerySystem();
+            initCalendarSystem();
+            initThemeToggle();
+        });
+
+        // Mobile Menu Toggle
+        function initMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+
+            if (mobileMenuBtn && mainNav) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mainNav.classList.toggle('active');
+                    mobileMenuBtn.innerHTML = mainNav.classList.contains('active') ?
+                        '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+                    mobileMenuBtn.setAttribute('aria-expanded', mainNav.classList.contains('active'));
+                });
+            }
+        }
+
+        // Navigation between sections
+        function initNavigation() {
+            const links = document.querySelectorAll('[data-section]');
+            const sections = document.querySelectorAll('section');
+
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const sectionId = link.getAttribute('data-section');
+
+                    // Hide all sections
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+
+                    // Show selected section
+                    document.getElementById(sectionId).classList.add('active');
+
+                    // Update active link
+                    document.querySelectorAll('[data-section]').forEach(navLink => {
+                        navLink.classList.remove('active');
+                    });
+                    link.classList.add('active');
+
+                    // Close mobile menu if open
+                    const mainNav = document.getElementById('mainNav');
+                    if (mainNav && mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                        document.getElementById('mobileMenuBtn').innerHTML = '<i class="fas fa-bars"></i>';
+                        document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
+                    }
+
+                    // Scroll to top
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        }
+
+        // Daily Verse
+        function initDailyVerse() {
+            const versets = [
+                "Jean 3:16 - Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.",
+                "Psaume 23:1 - L'Éternel est mon berger: je ne manquerai de rien.",
+                "Proverbes 3:5-6 - Confie-toi en l'Éternel de tout ton cœur, et ne t'appuie pas sur ta propre intelligence; reconnais-le dans toutes tes voies, et il aplanira tes sentiers.",
+                "Matthieu 11:28 - Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.",
+                "Philippiens 4:13 - Je puis tout par celui qui me fortifie.",
+                "Ésaïe 40:31 - Mais ceux qui se confient en l'Éternel renouvellent leur force. Ils prennent leur vol comme les aigles; ils courent, et ne se lassent point, ils marchent, et ne se fatiguent point.",
+                "Romains 8:28 - Nous savons, du reste, que toutes choses concourent au bien de ceux qui aiment Dieu, de ceux qui sont appelés selon son dessein.",
+                "Jérémie 29:11 - Car je connais les projets que j'ai formés sur vous, dit l'Éternel, projets de paix et non de malheur, afin de vous donner un avenir et de l'espérance."
+            ];
+
+            const versetElement = document.getElementById('verset-du-jour');
+            if (versetElement) {
+                const today = new Date().toDateString();
+                const lastShownDate = localStorage.getItem('lastVerseDate');
+                let verseIndex = parseInt(localStorage.getItem('lastVerseIndex')) || 0;
+
+                if (!lastShownDate || lastShownDate !== today) {
+                    verseIndex = Math.floor(Math.random() * versets.length);
+                    localStorage.setItem('lastVerseDate', today);
+                    localStorage.setItem('lastVerseIndex', verseIndex);
+                }
+
+                versetElement.innerHTML = `<i class="fas fa-bible"></i>${versets[verseIndex]}`;
+            }
+        }
+
+        // Password visibility toggle
+        function initPasswordToggles() {
+            function setupPasswordToggle(passwordId, toggleId) {
+                const passwordInput = document.getElementById(passwordId);
+                const toggleButton = document.getElementById(toggleId);
+
+                if (passwordInput && toggleButton) {
+                    toggleButton.addEventListener('click', function() {
+                        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                        passwordInput.setAttribute('type', type);
+                        this.classList.toggle('fa-eye-slash');
+                        this.classList.toggle('fa-eye');
+                    });
+                }
+            }
+
+            setupPasswordToggle('admin-password', 'togglePassword');
+            setupPasswordToggle('current-password', 'toggleCurrentPassword');
+            setupPasswordToggle('new-password', 'toggleNewPassword');
+            setupPasswordToggle('confirm-password', 'toggleConfirmPassword');
+        }
+
+        // Announcements System
+        function initAnnouncementsSystem() {
+            const annoncesContainer = document.getElementById('annonces-container');
+            const noAnnonces = document.getElementById('no-annonces');
+            const adminAnnonces = document.getElementById('admin-annonces');
+
+            function loadAnnonces() {
+                const annonces = JSON.parse(localStorage.getItem('annonces')) || [{
+                    titre: "Culte Spécial",
+                    contenu: "Ce dimanche, nous aurons un culte spécial avec le pasteur invité Dr. Samuel Ngu. Venez nombreux à 9h précises.",
+                    date: new Date().toISOString().split('T')[0]
+                }, {
+                    titre: "Session de Jeûne",
+                    contenu: "La prochaine session de prière et jeûne aura lieu mardi prochain à 18h au siège de Tchinga. Thème: 'La puissance de la prière'.",
+                    date: new Date(Date.now() - 86400000 * 2).toISOString().split('T')[0]
+                }];
+
+                // Save if empty
+                if (annonces.length === 2 && !localStorage.getItem('annonces')) {
+                    localStorage.setItem('annonces', JSON.stringify(annonces));
+                }
+
+                // Sort by date (newest first)
+                annonces.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+                // Display in public section
+                if (annoncesContainer) {
+                    annoncesContainer.innerHTML = '';
+
+                    if (annonces.length > 0) {
+                        noAnnonces.style.display = 'none';
+                        annonces.slice(0, 3).forEach(annonce => {
+                            const div = document.createElement('div');
+                            div.style.marginBottom = '1.5rem';
+                            div.style.paddingBottom = '1rem';
+                            div.style.borderBottom = '1px solid #eee';
+                            div.innerHTML = `
+                                <h3><i class="fas fa-bullhorn"></i> ${annonce.titre}</h3>
+                                <p style="color: #666; font-size: 0.9rem; margin: 0.3rem 0;"><i class="far fa-calendar-alt"></i> ${new Date(annonce.date).toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day:'numeric' })}</p>
+                                <p>${annonce.contenu}</p>
+                            `;
+                            annoncesContainer.appendChild(div);
+                        });
+
+                        if (annonces.length > 3) {
+                            const moreLink = document.createElement('a');
+                            moreLink.href = '#';
+                            moreLink.textContent = 'Voir toutes les annonces →';
+                            moreLink.style.display = 'inline-block';
+                            moreLink.style.marginTop = '1rem';
+                            moreLink.style.color = 'var(--primary)';
+                            moreLink.addEventListener('click', (e) => {
+                                e.preventDefault();
+                                document.querySelector('[data-section="admin"]').click();
+                            });
+                            annoncesContainer.appendChild(moreLink);
+                        }
+                    } else {
+                        noAnnonces.style.display = 'block';
+                    }
+                }
+
+                // Display in admin section
+                if (adminAnnonces) {
+                    adminAnnonces.innerHTML = '';
+
+                    annonces.forEach((annonce, index) => {
+                        const div = document.createElement('div');
+                        div.style.marginBottom = '1rem';
+                        div.style.padding = '1rem';
+                        div.style.backgroundColor = '#f8f9fa';
+                        div.style.borderRadius = '4px';
+                        div.innerHTML = `
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div>
+                                    <h4 style="margin: 0;">${annonce.titre}</h4>
+                                    <p style="margin: 0.5rem 0; font-size: 0.9rem;">${annonce.contenu}</p>
+                                    <p style="color: #666; font-size: 0.8rem; margin: 0;"><i class="far fa-calendar-alt"></i> Publié le ${new Date(annonce.date).toLocaleDateString('fr-FR')}</p>
+                                </div>
+                                <button class="btn-secondary btn-small" data-index="${index}" aria-label="Supprimer l'annonce"><i class="fas fa-trash-alt"></i> Supprimer</button>
+                            </div>
+                        `;
+                        adminAnnonces.appendChild(div);
+                    });
+
+                    // Add delete event listeners
+                    document.querySelectorAll('#admin-annonces button').forEach(button => {
+                        button.addEventListener('click', function() {
+                            const index = this.getAttribute('data-index');
+                            if (confirm('Voulez-vous vraiment supprimer cette annonce?')) {
+                                deleteAnnonce(index);
+                            }
+                        });
+                    });
+                }
+            }
+
+            function deleteAnnonce(index) {
+                const annonces = JSON.parse(localStorage.getItem('annonces')) || [];
+                annonces.splice(index, 1);
+                localStorage.setItem('annonces', JSON.stringify(annonces));
+                loadAnnonces();
+            }
+
+            // Add announcement form
+            const addAnnonceForm = document.getElementById('add-annonce-form');
+            const clearFormBtn = document.getElementById('clear-form');
+
+            if (addAnnonceForm) {
+                addAnnonceForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    const titre = document.getElementById('annonce-titre').value;
+                    const contenu = document.getElementById('annonce-contenu').value;
+
+                    if (titre && contenu) {
+                        const annonces = JSON.parse(localStorage.getItem('annonces')) || [];
+                        annonces.unshift({
+                            titre,
+                            contenu,
+                            date: new Date().toISOString().split('T')[0]
+                        });
+
+                        localStorage.setItem('annonces', JSON.stringify(annonces));
+                        loadAnnonces();
+
+                        // Reset form
+                        addAnnonceForm.reset();
+                        alert('Annonce publiée avec succès!');
+                    }
+                });
+            }
+
+            if (clearFormBtn) {
+                clearFormBtn.addEventListener('click', () => {
+                    document.getElementById('annonce-titre').value = '';
+                    document.getElementById('annonce-contenu').value = '';
+                });
+            }
+
+            // Load initial announcements
+            loadAnnonces();
+        }
+
+        // Admin System
+        function initAdminSystem() {
+            const adminForm = document.getElementById('admin-form');
+            const adminContent = document.getElementById('admin-content');
+            const adminPassword = 'vedc2024'; // Default password
+
+            if (adminForm) {
+                adminForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    const password = document.getElementById('admin-password').value;
+
+                    if (password === adminPassword) {
+                        adminContent.style.display = 'block';
+                        document.getElementById('admin-password').value = '';
+                        document.getElementById('admin-login-btn').style.display = 'none';
+
+                        // Load admin sections
+                        initAdminTabs();
+                        loadGallery(true);
+                        initCalendarSystem(true);
+                    } else {
+                        alert('Mot de passe incorrect. Veuillez réessayer.');
+                    }
+                });
+            }
+
+            // Change password form
+            const changePasswordForm = document.getElementById('change-password-form');
+            if (changePasswordForm) {
+                changePasswordForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    const currentPassword = document.getElementById('current-password').value;
+                    const newPassword = document.getElementById('new-password').value;
+                    const confirmPassword = document.getElementById('confirm-password').value;
+
+                    if (currentPassword !== adminPassword) {
+                        alert('Mot de passe actuel incorrect.');
+                        return;
+                    }
+
+                    if (newPassword !== confirmPassword) {
+                        alert('Les nouveaux mots de passe ne correspondent pas.');
+                        return;
+                    }
+
+                    if (newPassword.length < 6) {
+                        alert('Le mot de passe doit contenir au moins 6 caractères.');
+                        return;
+                    }
+
+                    // In a real application, you would send this to the server to update
+                    alert('Mot de passe changé avec succès! (Note: En production, cela devrait être géré côté serveur)');
+                    changePasswordForm.reset();
+                });
+            }
+        }
+
+        // Admin Tabs
+        function initAdminTabs() {
+            const tabs = document.querySelectorAll('.admin-tab');
+            const tabContents = document.querySelectorAll('.admin-tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    // Show corresponding content
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    document.getElementById(`admin-${tabId}-tab`).classList.add('active');
+                });
+            });
+        }
+
+        // Contact Form
+        function initContactForm() {
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    // Get form values
+                    const nom = document.getElementById('nom').value;
+                    const email = document.getElementById('email').value;
+                    const sujet = document.getElementById('sujet').value;
+                    const message = document.getElementById('message').value;
+
+                    // Simple validation
+                    if (nom && email && sujet && message) {
+                        // Create form data object
+                        const formData = {
+                            nom,
+                            email,
+                            sujet,
+                            message
+                        };
+
+                        // In a real application, you would send this to a server
+                        // Here we'll simulate sending to betkwejephthe@gmail.com
+                        console.log('Message envoyé:', formData);
+
+                        // Show success message
+                        alert('Merci pour votre message! Nous vous contacterons bientôt.');
+
+                        // Optionally, you could use EmailJS or a server-side script to actually send the email
+                        // Here's how you might implement it with EmailJS (you'd need to set this up separately):
+                        /*
+                        emailjs.send('service_id', 'template_id', formData)
+                            .then(() => {
+                                alert('Message envoyé avec succès!');
+                                contactForm.reset();
+                            }, (error) => {
+                                alert('Une erreur est survenue, veuillez réessayer plus tard.');
+                                console.error('EmailJS Error:', error);
+                            });
+                        */
+
+                        // Reset form
+                        contactForm.reset();
+                    } else {
+                        alert('Veuillez remplir tous les champs du formulaire.');
+                    }
+                });
+            }
+        }
+
+        // Event Reminder
+        function initEventReminder() {
+            const eventReminder = document.getElementById('eventReminder');
+            if (eventReminder) {
+                eventReminder.addEventListener('click', () => {
+                    if (confirm('Voulez-vous recevoir un rappel pour le prochain culte ?')) {
+                        // In a real app, you would implement actual notifications
+                        alert('Rappel programmé! Vous recevrez une notification avant le culte.');
+                    }
+                });
+            }
+        }
+
+        // Gallery System
+        function initGallerySystem() {
+            const galleryContainer = document.getElementById('gallery-container');
+            const uploadArea = document.getElementById('uploadArea');
+            const galleryUpload = document.getElementById('galleryUpload');
+            const adminGalleryPreview = document.getElementById('admin-gallery-preview');
+
+            function loadGallery(isAdmin = false) {
+                const gallery = JSON.parse(localStorage.getItem('gallery')) || [{
+                    id: 1,
+                    url: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80',
+                    caption: 'Culte dominical',
+                    date: new Date().toISOString()
+                }, {
+                    id: 2,
+                    url: 'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80',
+                    caption: 'Conférence biblique',
+                    date: new Date(Date.now() - 86400000).toISOString()
+                }];
+
+                // Save if empty
+                if (gallery.length === 2 && !localStorage.getItem('gallery')) {
+                    localStorage.setItem('gallery', JSON.stringify(gallery));
+                }
+
+                renderGallery(gallery, isAdmin);
+            }
+
+            function renderGallery(gallery, isAdmin = false) {
+                if (galleryContainer) {
+                    galleryContainer.innerHTML = '';
+                    gallery.forEach(item => {
+                                const itemElement = document.createElement('div');
+                                itemElement.className = 'gallery-item';
+                                itemElement.innerHTML = `
+                            <img src="${item.url}" alt="${item.caption}" loading="lazy">
+                            ${isAdmin ? `
+                            <div class="admin-gallery-controls">
+                                <button onclick="deletePhoto(${item.id})" aria-label="Supprimer la photo"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                            ` : ''}
+                        `;
+                        galleryContainer.appendChild(itemElement);
+                    });
+                }
+
+                if (isAdmin && adminGalleryPreview) {
+                    adminGalleryPreview.innerHTML = '';
+                    gallery.forEach(item => {
+                        const itemElement = document.createElement('div');
+                        itemElement.className = 'gallery-item';
+                        itemElement.style.width = '150px';
+                        itemElement.style.display = 'inline-block';
+                        itemElement.style.margin = '0.5rem';
+                        itemElement.innerHTML = `
+                            <img src="${item.url}" alt="${item.caption}" style="height: 100px; object-fit: cover;">
+                            <div class="admin-gallery-controls">
+                                <button onclick="deletePhoto(${item.id})" aria-label="Supprimer la photo"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        `;
+                        adminGalleryPreview.appendChild(itemElement);
+                    });
+                }
+            }
+
+            // Make deletePhoto available globally
+            window.deletePhoto = function(id) {
+                if (confirm('Supprimer cette photo définitivement ?')) {
+                    let gallery = JSON.parse(localStorage.getItem('gallery')) || [];
+                    gallery = gallery.filter(item => item.id !== id);
+                    localStorage.setItem('gallery', JSON.stringify(gallery));
+                    loadGallery(document.getElementById('admin-content').style.display === 'block');
+                }
+            };
+
+            // Upload handling
+            if (uploadArea && galleryUpload) {
+                uploadArea.addEventListener('click', () => galleryUpload.click());
+                
+                galleryUpload.addEventListener('change', (e) => {
+                    const files = e.target.files;
+                    if (files.length > 0) {
+                        handleImageUpload(files);
+                    }
+                });
+
+                uploadArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    uploadArea.style.backgroundColor = 'rgba(46, 125, 50, 0.1)';
+                });
+
+                uploadArea.addEventListener('dragleave', () => {
+                    uploadArea.style.backgroundColor = '';
+                });
+
+                uploadArea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    uploadArea.style.backgroundColor = '';
+                    const files = e.dataTransfer.files;
+                    if (files.length > 0) {
+                        handleImageUpload(files);
+                    }
+                });
+            }
+
+            function handleImageUpload(files) {
+                const gallery = JSON.parse(localStorage.getItem('gallery')) || [];
+                
+                Array.from(files).forEach(file => {
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            const newItem = {
+                                id: Date.now(),
+                                url: e.target.result,
+                                caption: file.name.split('.')[0],
+                                date: new Date().toISOString()
+                            };
+                            gallery.unshift(newItem);
+                            localStorage.setItem('gallery', JSON.stringify(gallery));
+                            renderGallery(gallery, true);
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            // Load initial gallery
+            loadGallery();
+        }
+
+        // Calendar System
+        function initCalendarSystem(isAdmin = false) {
+            const calendarEl = document.getElementById('calendar');
+            if (!calendarEl) return;
+
+            const events = JSON.parse(localStorage.getItem('calendarEvents')) || [
+                {
+                    title: "Culte Dominical",
+                    start: new Date().toISOString().split('T')[0],
+                    description: "Culte hebdomadaire avec le pasteur Landry Tchana"
+                },
+                {
+                    title: "Nuit de Prière",
+                    start: new Date(Date.now() + 86400000 * 3).toISOString().split('T')[0],
+                    description: "Nuit mensuelle de prière intensive"
+                }
+            ];
+
+            // Save sample events if empty
+            if (events.length === 2 && !localStorage.getItem('calendarEvents')) {
+                localStorage.setItem('calendarEvents', JSON.stringify(events));
+            }
+
+            const calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                locale: 'fr',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                events: events,
+                eventClick: function(info) {
+                    alert(`${info.event.title}\n\n${info.event.extendedProps.description || 'Pas de description'}`);
+                }
+            });
+
+            calendar.render();
+
+            // Admin controls
+            if (isAdmin) {
+                document.getElementById('calendar-admin').style.display = 'block';
+                
+                document.getElementById('add-event-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const title = document.getElementById('event-title').value;
+                    const date = document.getElementById('event-date').value;
+                    const description = document.getElementById('event-description').value;
+                    
+                    if (title && date) {
+                        const newEvent = {
+                            title,
+                            start: date,
+                            description
+                        };
+                        
+                        events.push(newEvent);
+                        localStorage.setItem('calendarEvents', JSON.stringify(events));
+                        calendar.refetchEvents();
+                        document.getElementById('add-event-form').reset();
+                        alert('Événement ajouté avec succès!');
+                    }
+                });
+
+                // Display events list for admin
+                const adminEventsList = document.getElementById('admin-events-list');
+                if (adminEventsList) {
+                    adminEventsList.innerHTML = '';
+                    events.forEach((event, index) => {
+                        const eventElement = document.createElement('div');
+                        eventElement.style.marginBottom = '1rem';
+                        eventElement.style.padding = '1rem';
+                        eventElement.style.backgroundColor = '#f8f9fa';
+                        eventElement.style.borderRadius = '4px';
+                        eventElement.innerHTML = `
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div>
+                                    <h4 style="margin: 0;">${event.title}</h4>
+                                    <p style="margin: 0.5rem 0; font-size: 0.9rem;">${event.description || 'Pas de description'}</p>
+                                    <p style="color: #666; font-size: 0.8rem; margin: 0;"><i class="far fa-calendar-alt"></i> ${new Date(event.start).toLocaleDateString('fr-FR')}</p>
+                                </div>
+                                <button class="btn-secondary btn-small" data-index="${index}" onclick="deleteEvent(${index})" aria-label="Supprimer l'événement"><i class="fas fa-trash-alt"></i> Supprimer</button>
+                            </div>
+                        `;
+                        adminEventsList.appendChild(eventElement);
+                    });
+                }
+            }
+
+            // Make deleteEvent available globally
+            window.deleteEvent = function(index) {
+                if (confirm('Supprimer cet événement définitivement ?')) {
+                    const events = JSON.parse(localStorage.getItem('calendarEvents')) || [];
+                    events.splice(index, 1);
+                    localStorage.setItem('calendarEvents', JSON.stringify(events));
+                    initCalendarSystem(true);
+                }
+            };
+        }
+
+        // Theme Toggle
+        function initThemeToggle() {
+            const themeToggle = document.getElementById('themeToggle');
+            const currentTheme = localStorage.getItem('theme') || 'light';
+
+            // Apply saved theme
+            if (currentTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                document.body.removeAttribute('data-theme');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+
+            themeToggle.addEventListener('click', () => {
+                const isDark = document.body.getAttribute('data-theme') === 'dark';
+                
+                if (isDark) {
+                    document.body.removeAttribute('data-theme');
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    document.body.setAttribute('data-theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+        }
+
+        // Initialize first section
+        document.getElementById('accueil').classList.add('active');
+    </script>
+</body>
+
+</html>
